@@ -1,0 +1,24 @@
+package database
+
+import (
+    "database/sql"
+    _ "github.com/go-sql-driver/mysql"
+)
+
+var DB *sql.DB
+
+func Connect() error {
+    dsn := "admin:password@tcp(mysqlBookStore:3306)/bookstore?parseTime=true"
+
+    db, err := sql.Open("mysql", dsn)
+    if err != nil {
+        return err
+    }
+
+    if err := db.Ping(); err != nil {
+        return err
+    }
+
+    DB = db
+    return nil
+}
